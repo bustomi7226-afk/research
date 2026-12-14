@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esprensi — Kelompok 10 | Data Raya &amp; Pemrograman</title>
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; min-height: 64px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 8px 0;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .brand-badge { background: var(--primary); color: #fff; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    nav a:hover { color: var(--primary); }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      color: #fff; padding: 68px 0;
+    }
+    .tag {
+      display: inline-block; background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.45);
+      color: #6ee7b7; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 14px; }
+    h2 { font-size: 1.6rem; margin-bottom: 6px; color: #0f172a; }
+    h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.94rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 22px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 14px;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: #6ee7b7; }
+    .hero-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 15px; margin-top: 16px; font-size: 0.9rem;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #047857; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-filter { background: #e2e8f0; color: #334155; padding: 7px 14px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-filter.active { background: var(--primary); color: #fff; }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .badge-tinggi { background: #fee2e2; color: #991b1b; }
+    .badge-sedang { background: #e0f2fe; color: #075985; }
+    .badge-ringan { background: #ecfdf5; color: #065f46; }
+
+    /* Forms & Results */
+    label { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; font-size: 0.92rem; margin-bottom: 13px; font-family: inherit; background: #fff;
+    }
+    .result-box {
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px;
+      padding: 16px; margin-top: 10px;
+    }
+    .result-big { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+
+    /* Code block */
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.8rem; line-height: 1.5; margin-top: 12px;
+    }
+
+    /* SVG & Tables */
+    .chart-svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 250px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px;
+    }
+    svg rect, svg circle { cursor: pointer; transition: opacity 0.2s; }
+    svg rect:hover { opacity: 0.85; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-size: 0.76rem; text-transform: uppercase; color: var(--muted); }
+
+    .insight-pill {
+      background: #f1f5f9; border-left: 4px solid var(--primary);
+      padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; color: #334155; margin-top: 12px;
+    }
+
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#beranda" class="brand"><span class="brand-badge">E</span> Esprensi</a>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#data">Scraping &amp; Colab</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#kalkulator">Kalkulator Kalori</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#kontak">Tim &amp; Kontak</a>
+        <a href="#log-ai">Log AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. BERANDA -->
+  <section id="beranda" class="hero">
+    <div class="container">
+      <span class="tag">Proyek UAS Data Raya &amp; Pemrograman &bull; Kelompok 10</span>
+      <h1>Analisis Data Aktivitas Fisik &amp; Kebutuhan Kalori Berbasis Sains</h1>
+      <p style="color:#cbd5e1; max-width:740px;">
+        <strong>Tujuan Website:</strong> Menyajikan hasil pengolahan data raya aktivitas olahraga dan pengeluaran kalori secara visual, akurat, serta dilengkapi kalkulator simulasi energi dan artikel populer berbasis data.
+      </p>
+      <div class="hero-box">
+        <strong style="color:#6ee7b7;">Sasaran Pembaca:</strong> Mahasiswa Sport Science / FIKK, pelatih fisik, pegiat kebugaran, serta masyarakat umum yang ingin mengatur pola latihan dan kebutuhan kalori harian berbasis data.
+      </div>
+      <div class="grid-4">
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">JUMLAH DATA</div><div class="stat-num">1.250</div><div style="font-size:0.78rem; color:#94a3b8;">Baris data bersih</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">PERIODE SCRAPING</div><div class="stat-num">Okt&ndash;Nov &rsquo;26</div><div style="font-size:0.78rem; color:#94a3b8;">12 Okt &ndash; 20 Nov 2026</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">RERATA KALORI</div><div class="stat-num">499 kkal</div><div style="font-size:0.78rem; color:#94a3b8;">Rerata 5 cabang (45 mnt)</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">TIM KELOMPOK 10</div><div class="stat-num">3 Anggota</div><div style="font-size:0.78rem; color:#94a3b8;">Idan, Abi Yazid, Albani</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DATA SCRAPING, COLAB & KODE PYTHON -->
+  <section id="data">
+    <div class="container">
+      <h2>Data Hasil Scraping &amp; Pengolahan Python</h2>
+      <p class="sub">Rincian sumber data, periode pengambilan, jumlah data, lampiran CSV, serta tautan &amp; skrip Google Colab.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Metadata Dataset</h3>
+          <p style="font-size:0.88rem; color:#475569;">
+            <strong>Sumber Data:</strong> Log aktivitas kebugaran &amp; dataset publik olahraga (2026).<br>
+            <strong>Periode Pengambilan:</strong> 12 Oktober &ndash; 20 November 2026.<br>
+            <strong>Jumlah Data:</strong> 1.250 baris setelah pembersihan nilai kosong &amp; duplikat.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Link Google Colab</h3>
+          <p style="font-size:0.88rem; color:#475569; margin-bottom:12px;">
+            Pastikan link Google Colab kelompok sudah diatur <strong>Anyone with the link &rarr; Viewer</strong> sebelum dibagikan.
+          </p>
+          <!-- GANTI href DI BAWAH INI DENGAN LINK GOOGLE COLAB ASLI KELOMPOK 10 -->
+          <a id="colabLink" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Buka Google Colab &#8599;</a>
+        </div>
+        <div class="card">
+          <h3>3. Lampiran File CSV</h3>
+          <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">
+            Unduh dataset hasil pembersihan dalam format CSV untuk melihat kolom aktivitas, intensitas, MET, dan kalori.
+          </p>
+          <button type="button" onclick="downloadCSV()" class="btn btn-primary">Unduh Dataset (.CSV)</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>Skrip Python Scraping, Pembersihan &amp; Agregasi Data (Google Colab)</h3>
+        <p style="font-size:0.84rem; color:#64748b;">Alur pengolahan data dari pembersihan hingga perhitungan statistik deskriptif per cabang olahraga.</p>
+        <pre><code>import pandas as pd
+
+# 1. Memuat dataset hasil scraping
+df = pd.read_csv("dataset_esprensi_kelompok10.csv")
+
+# 2. Pembersihan data (hapus baris kosong &amp; duplikat)
+df = df.dropna().drop_duplicates()
+df = df[df["kalori_kkal"] &gt; 0]
+
+# 3. Agregasi rata-rata, minimum, dan maksimum pembakaran kalori
+ringkasan = df.groupby("cabang_olahraga").agg(
+    jumlah_data=("kalori_kkal", "count"),
+    rerata_kalori=("kalori_kkal", "mean"),
+    min_kalori=("kalori_kkal", "min"),
+    max_kalori=("kalori_kkal", "max")
+).sort_values(by="rerata_kalori", ascending=False)
+
+print(ringkasan)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DASHBOARD VISUALISASI DATA -->
+  <section id="dashboard" style="background:#fff; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+      <h2>Dashboard Visualisasi Data</h2>
+      <p class="sub">Grafik dan tabel interaktif dengan judul, label sumbu, filter kategori, pencarian, dan sumber data.</p>
+
+      <div class="grid-2">
+        <!-- Grafik Batang SVG -->
+        <div class="card">
+          <h3>Rata-rata Pembakaran Kalori per Cabang Olahraga (45 Menit)</h3>
+          <p style="font-size:0.8rem; color:#64748b; margin-bottom:12px;">Sumbu X: Cabang Olahraga | Sumbu Y: Kalori Terbakar (kkal)</p>
+          <svg class="chart-svg" viewBox="0 0 500 260" width="500" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik batang rata-rata pembakaran kalori per cabang olahraga">
+            <line x1="65" y1="20" x2="65" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="65" y1="205" x2="480" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="65" y1="115" x2="480" y2="115" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="65" y1="26" x2="480" y2="26" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <text x="58" y="26" font-size="11" text-anchor="end" fill="#64748b">700</text>
+            <text x="58" y="115" font-size="11" text-anchor="end" fill="#64748b">350</text>
+            <text x="58" y="205" font-size="11" text-anchor="end" fill="#64748b">0</text>
+
+            <rect x="85" y="45" width="52" height="160" rx="5" fill="#059669" onclick="selectSportByName('Futsal', false)">
+              <title>Futsal (Intensitas Tinggi): 610 kkal / 45 menit</title>
+            </rect>
+            <text x="111" y="39" font-size="11" font-weight="bold" text-anchor="middle" fill="#064e3b">610</text>
+            <text x="111" y="222" font-size="10" text-anchor="middle" fill="#334155">Futsal</text>
+
+            <rect x="155" y="58" width="52" height="147" rx="5" fill="#10b981" onclick="selectSportByName('Lari Tempo', false)">
+              <title>Lari Tempo (Intensitas Tinggi): 560 kkal / 45 menit</title>
+            </rect>
+            <text x="181" y="52" font-size="11" font-weight="bold" text-anchor="middle" fill="#064e3b">560</text>
+            <text x="181" y="222" font-size="10" text-anchor="middle" fill="#334155">Lari</text>
+
+            <rect x="225" y="68" width="52" height="137" rx="5" fill="#0d9488" onclick="selectSportByName('Renang', false)">
+              <title>Renang (Intensitas Sedang): 520 kkal / 45 menit</title>
+            </rect>
+            <text x="251" y="62" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f766e">520</text>
+            <text x="251" y="222" font-size="10" text-anchor="middle" fill="#334155">Renang</text>
+
+            <rect x="295" y="76" width="52" height="129" rx="5" fill="#0284c7" onclick="selectSportByName('Bersepeda', false)">
+              <title>Bersepeda (Intensitas Sedang): 490 kkal / 45 menit</title>
+            </rect>
+            <text x="321" y="70" font-size="11" font-weight="bold" text-anchor="middle" fill="#0369a1">490</text>
+            <text x="321" y="222" font-size="10" text-anchor="middle" fill="#334155">Sepeda</text>
+
+            <rect x="365" y="122" width="52" height="83" rx="5" fill="#64748b" onclick="selectSportByName('Jalan Cepat', false)">
+              <title>Jalan Cepat (Intensitas Ringan): 315 kkal / 45 menit</title>
+            </rect>
+            <text x="391" y="116" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">315</text>
+            <text x="391" y="222" font-size="10" text-anchor="middle" fill="#334155">Jalan</text>
+
+            <text x="272" y="248" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Sumbu X: Jenis Aktivitas Olahraga (Durasi 45 Menit)</text>
+          </svg>
+          <p id="chartInfo" style="font-size:0.78rem; color:#059669; font-weight:600; margin-top:8px;">Klik salah satu batang untuk mengirim olahraga ke kalkulator di bawah.</p>
+          <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Sumber: Dataset Scraping Kelompok 10 Esprensi (n = 1.250, Okt&ndash;Nov 2026).</p>
+        </div>
+
+        <!-- Grafik Garis Tren SVG -->
+        <div class="card">
+          <h3>Tren Durasi Latihan Mingguan Responden (Minggu 1&ndash;6)</h3>
+          <p style="font-size:0.8rem; color:#64748b; margin-bottom:12px;">Sumbu X: Minggu Pengamatan | Sumbu Y: Durasi (Menit/Minggu)</p>
+          <svg class="chart-svg" viewBox="0 0 500 260" width="500" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik garis tren durasi latihan mingguan responden minggu 1 sampai 6">
+            <line x1="65" y1="20" x2="65" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="65" y1="205" x2="480" y2="205" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="65" y1="116" x2="480" y2="116" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <line x1="65" y1="28" x2="480" y2="28" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <text x="58" y="28" font-size="11" text-anchor="end" fill="#64748b">220m</text>
+            <text x="58" y="116" font-size="11" text-anchor="end" fill="#64748b">150m</text>
+            <text x="58" y="205" font-size="11" text-anchor="end" fill="#64748b">80m</text>
+
+            <polyline fill="none" stroke="#059669" stroke-width="3"
+              points="95,155 165,122 235,102 305,68 375,62 445,35"/>
+            <circle cx="95" cy="155" r="5" fill="#059669"><title>Minggu 1: 120 menit/minggu</title></circle><text x="95" y="145" font-size="10" text-anchor="middle" fill="#064e3b">120</text><text x="95" y="222" font-size="10" text-anchor="middle" fill="#334155">M1</text>
+            <circle cx="165" cy="122" r="5" fill="#059669"><title>Minggu 2: 145 menit/minggu</title></circle><text x="165" y="112" font-size="10" text-anchor="middle" fill="#064e3b">145</text><text x="165" y="222" font-size="10" text-anchor="middle" fill="#334155">M2</text>
+            <circle cx="235" cy="102" r="5" fill="#059669"><title>Minggu 3: 160 menit/minggu</title></circle><text x="235" y="92" font-size="10" text-anchor="middle" fill="#064e3b">160</text><text x="235" y="222" font-size="10" text-anchor="middle" fill="#334155">M3</text>
+            <circle cx="305" cy="68" r="5" fill="#059669"><title>Minggu 4: 185 menit/minggu</title></circle><text x="305" y="58" font-size="10" text-anchor="middle" fill="#064e3b">185</text><text x="305" y="222" font-size="10" text-anchor="middle" fill="#334155">M4</text>
+            <circle cx="375" cy="62" r="5" fill="#059669"><title>Minggu 5: 190 menit/minggu</title></circle><text x="375" y="52" font-size="10" text-anchor="middle" fill="#064e3b">190</text><text x="375" y="222" font-size="10" text-anchor="middle" fill="#334155">M5</text>
+            <circle cx="445" cy="35" r="5" fill="#059669"><title>Minggu 6: 210 menit/minggu</title></circle><text x="445" y="25" font-size="10" text-anchor="middle" fill="#064e3b">210</text><text x="445" y="222" font-size="10" text-anchor="middle" fill="#334155">M6</text>
+
+            <text x="272" y="248" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">Sumbu X: Minggu Pengamatan (Menit/Minggu)</text>
+          </svg>
+          <p style="font-size:0.78rem; color:#059669; font-weight:600; margin-top:8px;">Kenaikan +75% durasi mingguan dari Minggu 1 (120 mnt) ke Minggu 6 (210 mnt).</p>
+          <p style="font-size:0.78rem; color:#64748b; margin-top:4px;">Sumber: Pengolahan Data Python Google Colab Kelompok 10 (2026).</p>
+        </div>
+      </div>
+
+      <div class="insight-pill">
+        <strong>Temuan Utama Dashboard:</strong> Futsal mencatatkan pembakaran kalori tertinggi (610 kkal/45 menit) atau hampir 2&times; lipat dibanding jalan cepat (315 kkal/45 menit), sedangkan rata-rata durasi latihan responden meningkat konsisten sebesar +18 menit per minggu.
+      </div>
+
+      <!-- Tabel Rincian Interaktif -->
+      <div class="card" style="margin-top:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+          <h3>Tabel Rincian Data Aktivitas</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="search" id="searchSport" placeholder="Cari cabang olahraga..." style="width:190px; margin-bottom:0; padding:7px 11px; font-size:0.82rem;" oninput="applyTableFilters()" />
+            <button type="button" class="btn btn-filter active" data-level="Semua" onclick="setLevelFilter('Semua', this)">Semua</button>
+            <button type="button" class="btn btn-filter" data-level="Tinggi" onclick="setLevelFilter('Tinggi', this)">Intensitas Tinggi</button>
+            <button type="button" class="btn btn-filter" data-level="Sedang" onclick="setLevelFilter('Sedang', this)">Intensitas Sedang</button>
+            <button type="button" class="btn btn-filter" data-level="Ringan" onclick="setLevelFilter('Ringan', this)">Intensitas Ringan</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cabang Olahraga</th><th>Intensitas</th><th>MET</th><th>Kalori / 45 Menit</th><th>Kalori / Jam</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="dataTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KALKULATOR SIMULASI KALORI -->
+  <section id="kalkulator">
+    <div class="container">
+      <h2>Kalkulator Simulasi Kalori Harian &amp; Olahraga</h2>
+      <p class="sub">Hitung kebutuhan kalori harian (BMR &amp; TDEE) serta pembakaran kalori sesi olahraga secara langsung.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>A. Kalkulator Kalori Harian (BMR &amp; TDEE)</h3>
+          <form id="tdeeForm">
+            <label>Jenis Kelamin</label>
+            <select id="gender">
+              <option value="male">Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+            <label>Usia (Tahun)</label>
+            <input type="number" id="age" value="20" min="10" max="90" required />
+            <label>Berat Badan (kg)</label>
+            <input type="number" id="weight" value="65" min="30" max="200" required />
+            <label>Tinggi Badan (cm)</label>
+            <input type="number" id="height" value="170" min="100" max="230" required />
+            <label>Tingkat Aktivitas</label>
+            <select id="activity">
+              <option value="1.2">Jarang Olahraga (1.2)</option>
+              <option value="1.375">Ringan 1&ndash;3x/minggu (1.375)</option>
+              <option value="1.55" selected>Sedang 3&ndash;5x/minggu (1.55)</option>
+              <option value="1.725">Berat 6&ndash;7x/minggu (1.725)</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Hitung Kebutuhan Kalori</button>
+          </form>
+          <div class="result-box">
+            <div style="font-size:0.84rem; color:#065f46;">Total Kebutuhan Kalori Harian (TDEE):</div>
+            <div id="tdeeOut" class="result-big">2.507 kkal / hari</div>
+            <div id="bmrOut" style="font-size:0.82rem; color:#047857; margin-top:4px;">BMR: 1.618 kkal &bull; Defisit: 2.107 kkal &bull; Surplus: 2.857 kkal</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>B. Kalkulator Kalori Sesi Olahraga</h3>
+          <form id="sportForm">
+            <label>Berat Badan (kg)</label>
+            <input type="number" id="sWeight" value="65" min="30" max="200" required />
+            <label>Cabang Olahraga</label>
+            <select id="sMet">
+              <option value="8.0">Futsal (MET 8.0)</option>
+              <option value="7.5">Lari Tempo (MET 7.5)</option>
+              <option value="7.0">Renang (MET 7.0)</option>
+              <option value="6.8">Bersepeda (MET 6.8)</option>
+              <option value="3.8">Jalan Cepat (MET 3.8)</option>
+            </select>
+            <label>Durasi Latihan (Menit)</label>
+            <input type="number" id="sMin" value="45" min="5" max="300" required />
+            <button type="submit" class="btn btn-dark" style="width:100%;">Hitung Kalori Olahraga</button>
+          </form>
+          <div class="result-box">
+            <div style="font-size:0.84rem; color:#065f46;">Estimasi Kalori Terbakar:</div>
+            <div id="sportOut" class="result-big">390 kkal</div>
+            <div id="sportCompare" style="font-size:0.82rem; color:#047857; margin-top:4px;">Setara 15,6% dari kebutuhan TDEE harian Anda.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ARTIKEL POPULER + RUJUKAN -->
+  <section id="artikel" style="background:#fff; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+      <h2>Artikel Populer Berbasis Data</h2>
+      <p class="sub">Artikel ditulis berdasarkan temuan data dan visualisasi, lengkap dengan rujukan ilmiah di setiap artikel.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Mengapa Olahraga Permainan &amp; Lari Membakar Kalori Lebih Tinggi?</h3>
+          <p style="font-size:0.9rem; color:#475569; margin:10px 0;">
+            Berdasarkan data 1.250 catatan aktivitas, futsal (610 kkal) dan lari tempo (560 kkal) membakar kalori lebih besar dibanding jalan cepat (315 kkal) pada durasi 45 menit karena melibatkan kerja otot besar serta perubahan intensitas gerak berulang.
+          </p>
+          <div style="font-size:0.78rem; color:#64748b; border-top:1px solid #e2e8f0; padding-top:10px;">
+            <strong>Rujukan:</strong> Ainsworth, B. E., et al. (2024). <em>Compendium of Physical Activities</em>. Journal of Sport and Health Science.
+          </div>
+        </article>
+        <article class="card">
+          <h3>Konsistensi Latihan Mingguan dan Keseimbangan Kalori Harian</h3>
+          <p style="font-size:0.9rem; color:#475569; margin:10px 0;">
+            Peningkatan durasi latihan mingguan dari 120 menit menjadi 210 menit perlu diimbangi asupan kalori sesuai TDEE agar proses pemulihan otot optimal, performa stabil, dan terhindar dari kelelahan berlebih.
+          </p>
+          <div style="font-size:0.78rem; color:#64748b; border-top:1px solid #e2e8f0; padding-top:10px;">
+            <strong>Rujukan:</strong> McArdle, W. D., Katch, F. I., &amp; Katch, V. L. (2023). <em>Exercise Physiology: Nutrition, Energy, and Human Performance</em>. Wolters Kluwer.
+          </div>
+        </article>
+        <article class="card">
+          <h3>Memanfaatkan Nilai MET untuk Menyusun Program Latihan Mandiri</h3>
+          <p style="font-size:0.9rem; color:#475569; margin:10px 0;">
+            <em>Metabolic Equivalent of Task</em> (MET) memudahkan pengukuran intensitas latihan lintas cabang olahraga. Kombinasi latihan intensitas sedang (MET 6,8&ndash;7,0) dan tinggi (MET &ge; 7,5) membantu mencapai target defisit atau kebugaran lebih terukur.
+          </p>
+          <div style="font-size:0.78rem; color:#64748b; border-top:1px solid #e2e8f0; padding-top:10px;">
+            <strong>Rujukan:</strong> American College of Sports Medicine (ACSM). (2022). <em>ACSM&rsquo;s Guidelines for Exercise Testing and Prescription</em> (11th ed.).
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TIM & KONTAK FEEDBACK -->
+  <section id="kontak">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Tentang Kami &mdash; Kelompok 10</h2>
+          <p class="sub" style="margin-bottom:14px;">Pembagian peran anggota dalam proyek Esprensi:</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+            <li style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Abi Yazid:</strong> Lead Web Developer, Perbaikan Navigasi &amp; Kalkulator Kalori.
+            </li>
+            <li style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Idan:</strong> Data Scraping, Pembersihan Data Python (Colab) &amp; Dataset CSV.
+            </li>
+            <li style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Albani:</strong> Penulisan Artikel, Daftar Rujukan &amp; Dokumentasi Log AI.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Kontak &amp; Feedback Pembaca</h2>
+          <p class="sub" style="margin-bottom:14px;">Kirimkan masukan atau pertanyaan untuk pengembangan website Esprensi.</p>
+          <form id="feedbackForm">
+            <label>Nama</label>
+            <input type="text" id="fbName" required placeholder="Nama Anda" />
+            <label>Email</label>
+            <input type="email" id="fbEmail" required placeholder="nama@email.com" />
+            <label>Pesan</label>
+            <textarea rows="3" id="fbMsg" required placeholder="Tulis masukan Anda..."></textarea>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Feedback</button>
+          </form>
+          <p id="fbStatus" style="display:none; margin-top:10px; color:#065f46; font-weight:700; font-size:0.86rem;">
+            Terima kasih! Feedback Anda sudah tercatat oleh Kelompok 10.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LOG AI -->
+  <section id="log-ai" style="padding-top:0;">
+    <div class="container">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3>Lampiran Log AI (Riwayat Prompt &amp; Hasil AI)</h3>
+            <p style="font-size:0.84rem; color:#64748b;">Dokumentasi prompt dan hasil AI yang sudah diverifikasi kelompok.</p>
+          </div>
+          <button type="button" onclick="downloadLog()" class="btn btn-dark">Unduh Log AI (.TXT)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Prompt</th><th>Hasil &amp; Verifikasi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>&ldquo;Buatkan index.html dengan grafik SVG mandiri, tabel filter, dan kalkulator kalori.&rdquo;</td>
+                <td>Grafik tampil langsung tanpa bergantung library eksternal; data disesuaikan dengan hasil tim.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>&ldquo;Buatkan kalkulator BMR/TDEE dan pembakaran kalori olahraga berbasis MET.&rdquo;</td>
+                <td>Rumus Mifflin-St Jeor dan perhitungan MET diuji serta diverifikasi oleh anggota kelompok.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>&ldquo;Perbaiki tampilan dashboard SVG agar tidak kosong di GitHub Pages serta lengkapi artikel &amp; tabel.&rdquo;</td>
+                <td>Ukuran SVG eksplisit ditambahkan agar selalu muncul di semua browser; pencarian tabel, simulasi lintas kalkulator, dan artikel ke-3 dilengkapi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Esprensi &mdash; Kelompok 10 (Idan, Abi Yazid, Albani)</strong></p>
+    <p style="margin-top:4px;">Mata Kuliah Data Raya dan Pemrograman &bull; Semester Gasal 2026/2027</p>
+  </footer>
+
+  <script>
+    const rowsData = [
+      { olahraga: "Futsal", intensitas: "Tinggi", met: 8.0, kalori45: "610 kkal", kalori60: "813 kkal" },
+      { olahraga: "Lari Tempo", intensitas: "Tinggi", met: 7.5, kalori45: "560 kkal", kalori60: "747 kkal" },
+      { olahraga: "Renang", intensitas: "Sedang", met: 7.0, kalori45: "520 kkal", kalori60: "693 kkal" },
+      { olahraga: "Bersepeda", intensitas: "Sedang", met: 6.8, kalori45: "490 kkal", kalori60: "653 kkal" },
+      { olahraga: "Jalan Cepat", intensitas: "Ringan", met: 3.8, kalori45: "315 kkal", kalori60: "420 kkal" }
+    ];
+
+    let activeLevel = "Semua";
+    let currentTdee = 2507;
+
+    function badgeClass(level) {
+      if (level === "Tinggi") return "badge badge-tinggi";
+      if (level === "Sedang") return "badge badge-sedang";
+      return "badge badge-ringan";
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById("dataTableBody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Tidak ada cabang olahraga yang cocok dengan filter/pencarian.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(function(r) {
+        return '<tr>' +
+          '<td><strong>' + r.olahraga + '</strong></td>' +
+          '<td><span class="' + badgeClass(r.intensitas) + '">' + r.intensitas + '</span></td>' +
+          '<td>' + r.met.toFixed(1) + '</td>' +
+          '<td><strong>' + r.kalori45 + '</strong></td>' +
+          '<td>' + r.kalori60 + '</td>' +
+          '<td><button type="button" class="btn btn-filter" onclick="selectSportByName(\'' + r.olahraga + '\', true)">Simulasikan</button></td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function applyTableFilters() {
+      const keyword = (document.getElementById("searchSport").value || "").trim().toLowerCase();
+      const filtered = rowsData.filter(function(r) {
+        const matchLevel = activeLevel === "Semua" || r.intensitas === activeLevel;
+        const matchText = !keyword || r.olahraga.toLowerCase().indexOf(keyword) !== -1 || r.intensitas.toLowerCase().indexOf(keyword) !== -1;
+        return matchLevel && matchText;
+      });
+      renderTable(filtered);
+    }
+
+    function setLevelFilter(level, btn) {
+      activeLevel = level;
+      document.querySelectorAll(".btn-filter[data-level]").forEach(function(b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      applyTableFilters();
+    }
+
+    function selectSportByName(sportName, scrollToCalc) {
+      const target = rowsData.find(function(r) { return r.olahraga === sportName; });
+      if (!target) return;
+      document.getElementById("sMet").value = target.met.toFixed(1);
+      runSport();
+      document.getElementById("chartInfo").textContent =
+        "Terpilih: " + target.olahraga + " (MET " + target.met.toFixed(1) + ") — simulasi kalori sudah diperbarui di Kalkulator Olahraga.";
+      if (scrollToCalc) {
+        document.getElementById("kalkulator").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    renderTable(rowsData);
+
+    // Kalkulator TDEE
+    function runTdee() {
+      const g = document.getElementById("gender").value;
+      const a = parseFloat(document.getElementById("age").value);
+      const w = parseFloat(document.getElementById("weight").value);
+      const h = parseFloat(document.getElementById("height").value);
+      const act = parseFloat(document.getElementById("activity").value);
+      if ([a, w, h].some(isNaN)) return;
+      const bmr = Math.round((10 * w) + (6.25 * h) - (5 * a) + (g === "male" ? 5 : -161));
+      currentTdee = Math.round(bmr * act);
+      document.getElementById("tdeeOut").textContent = currentTdee.toLocaleString("id-ID") + " kkal / hari";
+      document.getElementById("bmrOut").textContent =
+        "BMR: " + bmr.toLocaleString("id-ID") + " kkal • Defisit: " + (currentTdee - 400).toLocaleString("id-ID") + " kkal • Surplus: " + (currentTdee + 350).toLocaleString("id-ID") + " kkal";
+      runSport();
+    }
+    document.getElementById("tdeeForm").addEventListener("submit", function(e) { e.preventDefault(); runTdee(); });
+
+    // Kalkulator Olahraga
+    function runSport() {
+      const w = parseFloat(document.getElementById("sWeight").value);
+      const met = parseFloat(document.getElementById("sMet").value);
+      const m = parseFloat(document.getElementById("sMin").value);
+      if ([w, met, m].some(isNaN)) return;
+      const kcal = Math.round(met * w * (m / 60));
+      const pct = currentTdee > 0 ? ((kcal / currentTdee) * 100).toFixed(1) : "0.0";
+      document.getElementById("sportOut").textContent = kcal.toLocaleString("id-ID") + " kkal";
+      document.getElementById("sportCompare").textContent =
+        "Setara " + pct.replace(".", ",") + "% dari kebutuhan TDEE harian Anda (" + currentTdee.toLocaleString("id-ID") + " kkal).";
+    }
+    document.getElementById("sportForm").addEventListener("submit", function(e) { e.preventDefault(); runSport(); });
